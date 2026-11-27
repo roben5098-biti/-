@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet Cafe | فيلفت كافيه</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: sans-serif; background: #FAF4F5; color: #4A353B; line-height: 1.6; text-align: center; }
+
+    header { background: #8C5A6B; color: #fff; padding: 16px; position: sticky; top: 0; z-index: 100; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .brand h1 { font-size: 24px; }
+    nav a { color: #fff; text-decoration: none; margin: 0 10px; font-size: 14px; }
+
+    .hero { padding: 48px 18px 24px; }
+    .hero h2 { font-size: 28px; color: #6D4352; margin-bottom: 10px; }
+    .hero p { color: #6B535B; margin-bottom: 18px; }
+    .btn { background: #8C5A6B; color: #fff; border: none; padding: 9px 22px; border-radius: 20px; text-decoration: none; display: inline-block; cursor: pointer; }
+
+    .section { max-width: 900px; margin: 0 auto; padding: 28px 18px; }
+    .section h2 { font-size: 24px; color: #6D4352; margin-bottom: 16px; }
+
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .pill { background: #fff; color: #4A353B; border: 1px solid #E5D4DA; padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: 14px; }
+    .pill.active { background: #8C5A6B; color: #fff; border-color: #8C5A6B; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #EFE3E7; border-radius: 14px; padding: 14px; }
+    .card img { width: 100%; height: 150px; object-fit: contain; border-radius: 10px; margin-bottom: 10px; }
+    .card h3 { font-size: 16px; }
+    .ar { font-size: 13px; color: #886E76; margin-bottom: 6px; }
+    .price { color: #6E7E46; font-weight: bold; margin-bottom: 10px; }
+
+    footer { background: #8C5A6B; color: #fff; padding: 32px 18px 20px; margin-top: 20px; }
+    footer p { font-size: 14px; margin-bottom: 14px; }
+    .form { max-width: 380px; margin: 0 auto 14px; display: flex; flex-direction: column; gap: 10px; }
+    .form input, .form textarea { padding: 9px 12px; border-radius: 10px; border: none; font-family: inherit; color: #4A353B; }
+    .form-btns { display: flex; gap: 8px; }
+    .form-btns button { flex: 1; border: none; padding: 9px; border-radius: 18px; cursor: pointer; color: #fff; }
+    .send-btn { background: #4A353B; }
+    .clear-btn { background: #6D4352; }
+    #msg { font-size: 13px; min-height: 18px; }
+    .copy { font-size: 12px; opacity: 0.85; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg width="46" height="34" viewBox="0 0 64 44" fill="none">
+        <circle cx="32" cy="22" r="13" stroke="white" stroke-width="1.8"/>
+        <text x="32" y="27.5" text-anchor="middle" fill="white" font-size="16" font-family="Georgia, serif" font-weight="bold">V</text>
+        <path d="M16 28 Q11 22 15 14" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="12" cy="24" rx="3.2" ry="1.5" transform="rotate(-35 12 24)" fill="white"/>
+        <ellipse cx="11" cy="19" rx="3.2" ry="1.5" transform="rotate(-15 11 19)" fill="white"/>
+        <ellipse cx="14" cy="15" rx="3" ry="1.4" transform="rotate(20 14 15)" fill="white"/>
+        <path d="M48 28 Q53 22 49 14" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="52" cy="24" rx="3.2" ry="1.5" transform="rotate(35 52 24)" fill="white"/>
+        <ellipse cx="53" cy="19" rx="3.2" ry="1.5" transform="rotate(15 53 19)" fill="white"/>
+        <ellipse cx="50" cy="15" rx="3" ry="1.4" transform="rotate(-20 50 15)" fill="white"/>
+      </svg>
+      <h1>Velvet Cafe</h1>
+    </div>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#menu">القائمة</a>
+      <a href="#contact">التواصل</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>أهلاً بكم في Velvet Cafe</h2>
+    <p>أكثر من مجرد قهوة.. لحظة هدوء ومذاق مخملي يرافق يومكم.</p>
+    <a href="#menu" class="btn">تصفح القائمة</a>
+  </section>
+
+  <section id="menu" class="section">
+    <h2>قائمتنا المميزة</h2>
+
+    <div class="filters">
+      <button type="button" class="pill" data-cat="hot" onclick="toggleCat('hot', this)">مشروبات ساخنة</button>
+      <button type="button" class="pill" data-cat="cold" onclick="toggleCat('cold', this)">مشروبات باردة</button>
+      <button type="button" class="pill" data-cat="sweets" onclick="toggleCat('sweets', this)">حلويات ومخبوزات</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" data-cat="hot">
+        <img src="https://i.ibb.co/LDB5ryn1/1795789947624.jpg" alt="Hot Spanish Latte">
+        <h3>Hot Spanish Latte</h3>
+        <p class="ar">سبانش لاتيه حار</p>
+        <p class="price">5,000 د.ع</p>
+        <button type="button" class="btn" onclick="selectItem('Hot Spanish Latte')">اختيار</button>
+      </div>
+      <div class="card" data-cat="cold">
+        <img src="https://i.ibb.co/qQbxYVy/1795789944271.jpg" alt="Iced Matcha Latte">
+        <h3>Iced Matcha Latte</h3>
+        <p class="ar">آيس ماتشا لاتيه</p>
+        <p class="price">5,500 د.ع</p>
+        <button type="button" class="btn" onclick="selectItem('Iced Matcha Latte')">اختيار</button>
+      </div>
+      <div class="card" data-cat="sweets">
+        <img src="https://i.ibb.co/j9zkF9N0/922eecf16d02840f61bc0e7df65d1016.jpg" alt="Strawberry Cheesecake">
+        <h3>Strawberry Cheesecake</h3>
+        <p class="ar">تشيز كيك فراولة</p>
+        <p class="price">6,000 د.ع</p>
+        <button type="button" class="btn" onclick="selectItem('Strawberry Cheesecake')">اختيار</button>
+      </div>
+      <div class="card" data-cat="sweets">
+        <img src="https://i.ibb.co/W4vghxQd/3782ed8d7c769eaa058a71a5ce68d33b.jpg" alt="Chocolate Croissant">
+        <h3>Chocolate Croissant</h3>
+        <p class="ar">كرواسون شوكولاتة</p>
+        <p class="price">4,500 د.ع</p>
+        <button type="button" class="btn" onclick="selectItem('Chocolate Croissant')">اختيار</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>موقعنا والتواصل</h2>
+    <p>ساعات العمل: 9 صباحاً - 11 مساءً | الموقع: العراق - بغداد | الهاتف: 07700000000</p>
+    <form class="form" onsubmit="sendForm(event)">
+      <input type="text" id="name" placeholder="اسمك" required>
+      <textarea id="message" placeholder="رسالتك أو طلبك" required></textarea>
+      <div class="form-btns">
+        <button type="submit" class="send-btn">إرسال</button>
+        <button type="button" class="clear-btn" onclick="clearSelection()">مسح الاختيار</button>
+      </div>
+      <p id="msg"></p>
+    </form>
+    <p class="copy">جميع الحقوق محفوظة &copy; Velvet Cafe</p>
+  </footer>
+
+  <script>
+    let activeCat = null;
+    let selectedItems = [];
+
+    function toggleCat(cat, btn) {
+      const pills = document.querySelectorAll(".pill");
+      const cards = document.querySelectorAll(".card");
+
+      if (activeCat === cat) {
+        activeCat = null;
+        btn.classList.remove("active");
+        cards.forEach(card => card.style.display = "block");
+        return;
+      }
+
+      activeCat = cat;
+      pills.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+
+      cards.forEach(card => {
+        card.style.display = card.dataset.cat === cat ? "block" : "none";
+      });
+    }
+
+    function selectItem(item) {
+      selectedItems.push(item);
+      document.getElementById("message").value = "أرغب بطلب: " + selectedItems.join(" + ");
+      document.getElementById("msg").textContent = "العناصر المختارة: " + selectedItems.join(" + ");
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearSelection() {
+      selectedItems = [];
+      document.getElementById("message").value = "";
+      document.getElementById("msg").textContent = "تم مسح الاختيارات.";
+    }
+
+    function sendForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      document.getElementById("msg").textContent = "شكراً لتواصلك يا " + name + "، تم استلام رسالتك بنجاح.";
+      selectedItems = [];
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
